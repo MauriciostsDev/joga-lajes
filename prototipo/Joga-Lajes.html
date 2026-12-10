@@ -935,7 +935,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
     /* The citizen view follows the proportions of the mobile map in the design. */
-body{--phone:min(100%,480px);background:#e6eaf1}
+body{--phone:min(100%,480px);background:#000}
 header.top,main.frame,footer{max-width:480px;margin-inline:auto}
 header.top{background:#f9fbff;border:0}
 .topline{width:auto;min-height:66px;padding:9px 14px;gap:5px}
@@ -946,7 +946,7 @@ header.top{background:#f9fbff;border:0}
 .nav .btn{flex:1;display:grid;place-items:center;gap:2px;min-height:46px;font-size:11px;border-radius:14px}
 .nav .btn[aria-current=page]{color:#194cb6;background:#e8f0ff}.nav .ico svg{width:19px;height:19px}
 main.frame{width:min(100%,480px);padding:16px 14px 88px;min-height:calc(100dvh - 66px);background:#f6f8fc}
-footer{font-size:11px;padding:0 14px 85px}
+footer{font-size:11px;padding:0 14px 85px;background:#f6f8fc}
 body:has(.atlas) main.frame{padding:0;min-height:100svh}
 body:has(.atlas) header.top{position:absolute;left:0;right:0;top:0;background:transparent}
 body:has(.atlas) footer{display:none}
@@ -1320,9 +1320,10 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         color-scheme: dark;
         --ink: #eaf1ff; --sub: #b1c1da; --blue: #91b8ff; --line: #405270;
         --soft: #223551; --white: #17263e;
-        background: #0d172a; color: var(--ink);
+        background: #000; color: var(--ink);
       }
       .night-mode :is(header.top, main.frame, .secretary-content) { background: #101c31; }
+      .night-mode footer { background: #101c31; color: var(--sub); }
       .night-mode:has(.table-wrap) main.frame { background: #101c31; }
       .night-mode :is(.topline .brand, .tools .btn, .nav.frame, .dock-caption, .dock-link, .sports-menu.btn) { background: #192a45; color: #eaf1ff; border-color: #405270; }
       .night-mode .nav .btn[aria-current=page] { background: #294873; color: #cce0ff; }
