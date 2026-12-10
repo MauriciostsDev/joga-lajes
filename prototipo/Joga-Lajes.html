@@ -323,14 +323,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         padding: 8px 13px;
         border: 1px solid var(--line);
         border-radius: 12px;
-        background: white;
+        background: var(--button-surface, white);
         color: var(--ink);
         font-size: 13px;
         font-weight: 800;
         text-decoration: none;
       }
       .btn:hover {
-        background: #eef4ff;
+        background: var(--button-hover, #eef4ff);
       }
       .btn.primary {
         background: #245bd8;
@@ -1028,9 +1028,9 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
 
 
       .terrain { transition: transform 850ms cubic-bezier(.2,.72,.18,1); }
-      .terrain { top: 120px; }
+      .terrain { top: 76px; bottom: calc(70px + env(safe-area-inset-bottom)); }
       @media (max-height: 700px) {
-        .terrain { top: 129px; }
+        .terrain { top: 85px; }
       }
       .terrain-art { pointer-events: none; }
       .dock { pointer-events: none; }
@@ -1301,14 +1301,14 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
       .event-strip[data-tone="warning"] .event-strip-icon { background: #fbe0af; }
       .event-strip[data-tone="warning"] small { color: #754615; }
       body.has-special-event .atlas .sport-bar { top: calc(max(65px, env(safe-area-inset-top) + 57px) + 45px); }
-      body.has-special-event .atlas .terrain { top: 174px; }
+      body.has-special-event .atlas .terrain { top: 130px; }
       .marker { width: max-content; max-width: 160px; }
       .marker-until { color: #526075; font-size: 9px; font-weight: 800; }
       .after-dark .marker-until { color: #cbd9ed; }
       .marker-label:has(.marker-until) { gap: 2px; padding-block: 4px; }
       body.has-special-event .atlas .marker[data-id="alto"] .marker-label { transform: translateY(4px); }
       @media (max-height: 700px) {
-        body.has-special-event .atlas .terrain { top: 191px; }
+        body.has-special-event .atlas .terrain { top: 147px; }
       }
       .field { font-weight: 800; }
       .control { min-height: 46px; border: 2px solid #7287a5; background: #fff; font-size: 16px; }
@@ -1316,6 +1316,8 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
       .control::placeholder { color: #52637a; opacity: 1; }
       #available-venues { font-size: 13px; }
       .night-mode {
+        --button-surface: #213550;
+        --button-hover: #304967;
         color-scheme: dark;
         --ink: #eaf1ff; --sub: #b1c1da; --blue: #91b8ff; --line: #405270;
         --soft: #223551; --white: #17263e;
@@ -1388,6 +1390,10 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         background: #006e65; color: white; border-color: #006e65;
       }
       .btn.primary, .night-mode .btn.primary { background: #1853cd; color: white; }
+      .night-mode .btn.primary { background: #285bd3; border-color: #5782e4; }
+      .night-mode .btn.primary:hover:enabled { background: #3265d5; }
+      .night-mode .btn:focus-visible { outline: 2px solid #a5cdff; outline-offset: 3px; }
+      .night-mode .btn:disabled { background: #253247; color: #a7b6ca; border-color: #44536b; }
       .tools #sun { color: #a44e00; }
       .night-mode .tools #sun { color: #ffce7c; }
       body:not(.night-mode) {
@@ -1433,7 +1439,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
             data-action="mode"
             aria-pressed="false"
           >
-            Modo 2D
+            Lista
           </button>
         </div>
       </div>
@@ -1837,7 +1843,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         theme.hidden = state.page === "admin";
         const toggle = document.querySelector('[data-action="mode"]');
         toggle.hidden = state.page !== "map";
-        toggle.textContent = state.mode2d ? "3D" : "2D";
+        toggle.textContent = state.mode2d ? "Mapa" : "Lista";
         toggle.setAttribute("aria-pressed", state.mode2d);
         if (state.page === "map") showMap();
         if (state.page === "requests") showRequests();
@@ -2131,8 +2137,6 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
           label.title = status.text;
           label.firstElementChild.textContent = status.text;
         }
-        const count = main.querySelector(".dock-caption [data-live-count]");
-        if (count) count.textContent = markers.filter(marker => marker.classList.contains("free")).length;
       }
 
       function venueGround(id, status) {
@@ -2187,7 +2191,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
       }
 
       function showMap() {
-        const all = state.filter === "Todos";
+        const all = !state.mode2d || state.filter === "Todos";
         const listed = venues.filter((venue) => all || !venue.sports.length || venue.sports.includes(state.filter));
         const mapped = listed.filter((venue) => mapHulls[venue.id]);
         const needsConsultation = !all && !mapped.some((venue) => venue.sports.includes(state.filter));
@@ -2210,7 +2214,6 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         } else {
           const points = {"estadio": [112, 248], "caninde": [299, 549], "kantarely": [79, 562], "central": [191, 398], "alto": [285, 212]};
           main.innerHTML = `<section class="atlas ${state.night ? "after-dark" : ""}" aria-label="Maquete ilustrativa dos espaços esportivos">
-            ${filters}
             <div class="terrain">
               <svg class="terrain-art" viewBox="0 ${mapTop} 390 ${mapHeight}" preserveAspectRatio="none" aria-hidden="true">
                 <image href="${state.night ? art.night : art.day}" x="0" y="0" width="390" height="844"/>
@@ -2226,11 +2229,6 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
                 return `<button class="marker ${status.tone}" style="left:${mapX(x)};top:${mapY(y)}" data-action="venue" data-id="${venue.id}" data-live-key="${escape(markerStatusKey(status))}">${markerContent(venue, status)}</button>`;
               }).join("")}
             </div>
-            <section class="dock" aria-label="Locais para agendamento">
-              <div class="dock-top"><div class="dock-caption">${needsConsultation ? "Modalidade sob consulta" : `<span class="pulse"></span><span data-live-count>${mapped.filter((venue) => live.get(venue.id).tone === "free").length}</span> com horário livre`}</div>
-              <button type="button" class="dock-link" data-action="list">Ver locais ${icon("next")}</button></div>
-              <div class="deck">${cards}</div>
-            </section>
           </section>`;
         }
         const filter = main.querySelector('.filters [aria-pressed="true"]');
@@ -2249,6 +2247,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
 
       function modal(title, body, side = false) {
         dialog.classList.toggle("map-agenda", side);
+        dialog.setAttribute("closedby", side || main.querySelector(".atlas[data-focused-venue]") ? "any" : "closerequest");
         dialog.innerHTML = `<header class="dialog-head"><h2 id="dialog-title">${title}</h2><button type="button" class="btn icon-btn" data-action="close" aria-label="${side ? "Voltar ao mapa" : "Fechar"}">×</button></header><div class="dialog-body">${body}</div>`;
         if (!dialog.open) dialog.showModal();
         dialog.scrollTop = 0;
@@ -2462,7 +2461,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
                 .slice(0, 10)
             : state.day;
         const preferred =
-          state.filter === "Todos" ? site(id).sports[0] || "" : state.filter;
+          !state.mode2d || state.filter === "Todos" ? site(id).sports[0] || "" : state.filter;
         const draft = {
           venue: id,
           startDate: day,
@@ -3317,6 +3316,20 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         state.adminSearch = target.value;
         filterAdminBookings();
       });
+      if (!("closedBy" in dialog)) {
+        const onBackdrop = (event) => {
+          if (event.target !== dialog || dialog.getAttribute("closedby") !== "any") return false;
+          const { left, right, top, bottom } = dialog.getBoundingClientRect();
+          return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+        };
+        let backdropPress = false;
+        dialog.addEventListener("pointerdown", event => { backdropPress = onBackdrop(event); });
+        dialog.addEventListener("pointercancel", () => { backdropPress = false; });
+        dialog.addEventListener("click", event => {
+          if (backdropPress && onBackdrop(event)) dialog.close();
+          backdropPress = false;
+        });
+      }
       dialog.addEventListener("close", () => {
         if (dialog.open) return;
         authAttempt = null;
