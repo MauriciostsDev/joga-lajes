@@ -2186,7 +2186,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
             <ellipse cx="-1" cy="-11" rx="5.8" ry="4.8" fill="var(--leaf)"/>
             <ellipse cx="-2.6" cy="-12.8" rx="3.2" ry="2.4" fill="var(--leaf-light)"/>
           </g>
-          <radialGradient id="lamp-glow"><stop stop-color="#fff4be" stop-opacity=".9"/><stop offset=".38" stop-color="#ffc766" stop-opacity=".42"/><stop offset="1" stop-color="#ffaa43" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lamp-glow"><stop stop-color="#ffe7af" stop-opacity=".46"/><stop offset="1" stop-color="#ffe7af" stop-opacity="0"/></radialGradient>
           <linearGradient id="event-beam" x1="0" y1="1" x2="0" y2="0">
             <stop stop-color="white" stop-opacity=".92"/><stop offset=".42" stop-color="#f6faff" stop-opacity=".43"/>
             <stop offset="1" stop-color="white" stop-opacity="0"/>
@@ -2196,15 +2196,19 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
             <rect x="-3" y="-2.5" width="6" height="4" rx="1" fill="#334458"/>
             <rect x="-2.6" y="-3" width="5.2" height="1.6" rx=".7" fill="white"/>
           </g>
-          <g id="gym-lamp">
-            <ellipse cy="1" rx="12" ry="5" fill="url(#lamp-glow)"/>
-            <path d="M0 0v-10l3-1" fill="none" stroke="#546378" stroke-width="1.4"/>
-            <circle cx="3" cy="-11" r="9" fill="url(#lamp-glow)"/>
-            <path d="m1-10 4-2" stroke="#fff6c9" stroke-width="2" stroke-linecap="round"/>
+          <g id="street-lamp">
+            ${state.night ? '<ellipse cx="1" rx="8" ry="3" fill="url(#lamp-glow)"/>' : ""}
+            <path d="M0 0v-10" stroke="${state.night ? "#98a5b3" : "#61707c"}" stroke-width="1.15"/>
+            <path d="m-1-10 4-1" stroke="${state.night ? "#fff1cc" : "#495b68"}" stroke-width="1.8" stroke-linecap="round"/>
           </g></defs>
           ${plantings.map(([x,y,s]) => `<use href="#map-tree" transform="translate(${x} ${y}) scale(${s})"/>`).join("")}
-          ${state.night ? `<g><use href="#gym-lamp" x="239" y="616"/><use href="#gym-lamp" x="268" y="631"/>
-            <use href="#gym-lamp" x="30" y="622"/><use href="#gym-lamp" x="56" y="635"/></g>` : ""}`;
+          <g aria-hidden="true">
+            <use href="#street-lamp" x="119" y="325"/>
+            <use href="#street-lamp" x="311" y="283"/>
+            <use href="#street-lamp" x="202" y="486"/>
+            <use href="#street-lamp" x="47" y="634"/>
+            <use href="#street-lamp" x="273" y="635"/>
+          </g>`;
       }
 
       function showMap() {
