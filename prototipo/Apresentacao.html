@@ -122,6 +122,7 @@
   </main>
   <script>
     const scenarios = [
+      ["alto-noite", "Show no Alto da Beleza", "Prévia às 20h com holofotes brancos em movimento", "event"],
       ["event", "Evento especial", "Anúncio com o nome, o polo e o horário", "event"],
       ["event-live", "Evento em andamento", "Ícone animado no polo escolhido", "event"],
       ["reopening", "Reabertura do Ginásio Kantarely", "Revela o ginásio pronto e libera reservas de teste", "works"],
@@ -160,7 +161,7 @@
       const button = target.closest("button[data-scenario]");
       if (!button || button.disabled) return;
       const scenario = button.dataset.scenario;
-      if (!["reset", "pending-admin", "pending-requests"].includes(scenario) && !time.reportValidity()) return;
+      if (!["reset", "alto-noite", "pending-admin", "pending-requests"].includes(scenario) && !time.reportValidity()) return;
       app.contentWindow.postMessage({
         type: "joga-lajes:simulate", scenario, time: time.value, venue: venue.value, name: eventName.value,
       }, "*");
