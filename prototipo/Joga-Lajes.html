@@ -1363,6 +1363,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         .ready-map-reveal { animation: none; }
       }
       .terrain-art > image, .venue img { filter: saturate(1.42); }
+      .after-dark .terrain-art > image { filter: url(#night-exposure) saturate(1.25); }
       @keyframes sweep-light {
         from { transform: rotate(-19deg); }
         to { transform: rotate(32deg); }
@@ -2186,7 +2187,18 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
             <ellipse cx="-1" cy="-11" rx="5.8" ry="4.8" fill="var(--leaf)"/>
             <ellipse cx="-2.6" cy="-12.8" rx="3.2" ry="2.4" fill="var(--leaf-light)"/>
           </g>
-          <radialGradient id="lamp-glow"><stop stop-color="#ffe7af" stop-opacity=".46"/><stop offset="1" stop-color="#ffe7af" stop-opacity="0"/></radialGradient>
+          <filter id="night-exposure" color-interpolation-filters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="gamma" amplitude="1" exponent=".78" offset="0"/>
+              <feFuncG type="gamma" amplitude="1" exponent=".78" offset="0"/>
+              <feFuncB type="gamma" amplitude="1" exponent=".80" offset="0"/>
+            </feComponentTransfer>
+          </filter>
+          <radialGradient id="lamp-glow">
+            <stop stop-color="#fff1c8" stop-opacity=".82"/>
+            <stop offset=".42" stop-color="#ffdd9d" stop-opacity=".43"/>
+            <stop offset="1" stop-color="#ffd18c" stop-opacity="0"/>
+          </radialGradient>
           <linearGradient id="event-beam" x1="0" y1="1" x2="0" y2="0">
             <stop stop-color="white" stop-opacity=".92"/><stop offset=".42" stop-color="#f6faff" stop-opacity=".43"/>
             <stop offset="1" stop-color="white" stop-opacity="0"/>
@@ -2197,7 +2209,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
             <rect x="-2.6" y="-3" width="5.2" height="1.6" rx=".7" fill="white"/>
           </g>
           <g id="street-lamp">
-            ${state.night ? '<ellipse cx="1" rx="8" ry="3" fill="url(#lamp-glow)"/>' : ""}
+            ${state.night ? '<ellipse cx="3" cy="1" rx="23" ry="9" fill="url(#lamp-glow)"/><ellipse cx="1" cy="-10" rx="6" ry="5" fill="url(#lamp-glow)"/>' : ""}
             <path d="M0 0v-10" stroke="${state.night ? "#98a5b3" : "#61707c"}" stroke-width="1.15"/>
             <path d="m-1-10 4-1" stroke="${state.night ? "#fff1cc" : "#495b68"}" stroke-width="1.8" stroke-linecap="round"/>
           </g></defs>
