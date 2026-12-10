@@ -140,23 +140,11 @@ def lamp(i, j, venue=None, h=2.2):
     cube(i - .08, j - .08, h, '#f6f2e2', di=.24, dj=.24, dk=.1, venue=venue, lit=True)
 
 floods = []
-def refletor(i, j, h, key, tgt, cols=3):
-    """Torre de refletores: poste + painel com lampadas nas faces visiveis."""
-    cube(i, j, 0, '#8d96a6', di=.12, dj=.12, dk=h, venue=key)
-    cube(i - .32, j - .32, h, '#4d5565', di=.76, dj=.76, dk=.4, venue=key, top='#8d96a6')
-    top = i + .44
-    w = .76 / cols
-    for r in range(2):
-        ka = h + .05 + r * .17
-        for c in range(cols):
-            ja = j - .32 + c * w + .04
-            plate_i(top + .01, ja, ja + w - .08, ka, ka + .13, '#fffbe6', key, glow=True)
-    jt = j + .44
-    for r in range(2):
-        ka = h + .05 + r * .17
-        for c in range(cols):
-            ia = i - .32 + c * w + .04
-            plate_j(jt + .01, ia, ia + w - .08, ka, ka + .13, '#fffbe6', key, glow=True)
+def refletor(i, j, h, key, tgt):
+    """Poste fino com uma luminária linear voltada para a quadra."""
+    cube(i, j, 0, '#657785', di=.075, dj=.075, dk=h, venue=key)
+    cube(i, j - .30, h, '#354b58', di=.13, dj=.68, dk=.13, venue=key)
+    plate_i(i + .13, j - .27, j + .35, h + .015, h + .085, '#e3ebea', key, glow=True)
     fa = tp(i + .06, j + .06); ft = tp(*tgt)
     floods.append((fa[0], fa[1], h + .2, ft[0], ft[1]))
 
@@ -223,7 +211,7 @@ def estadio():
         cube(i + .45, j0 - .08, 0, '#8d96a6', di=.08, dj=.08, dk=1.25, venue=key)
     for j in range(j0, j1 + 1):
         cube(i0 - .18, j, 0, '#ece3d0', di=.18, dk=.32, venue=key, top='#f6efe0')
-    for (ti, tj) in [(3.9, 10.7), (8.95, 10.7), (3.9, 17.1), (7.0, 17.1)]:
+    for (ti, tj) in [(3.9, 10.7), (8.95, 17.1)]:
         refletor(ti, tj, 4.0, key, (6.5, 14.25))
     # Pavilhão da entrada, portão do campo e bloco baixo de serviço.
     global TR
@@ -345,8 +333,7 @@ def caninde():
         cube(23.65, jb, 0, '#3b3a3f', di=.2, dj=.8, dk=.22, venue=key, top='#4d4c52')
     for jb in range(11, 16):
         cube(23.8, jb + .1, 0, '#3f8a3a', di=.3, dj=.8, dk=.36, venue=key, top='#58a84a')
-    refletor(19.4, 10.3, 3.6, key, (21.0, 13.5), 2)
-    refletor(21.6, 10.3, 3.6, key, (21.0, 13.5), 2)
+    refletor(19.4, 10.3, 3.2, key, (21.0, 13.5))
     tree(18, 16.4, .9, key)
     anchors[key] = P(*tp(20.0, 13.5), 4.3)
     venue_bounds[key] = vb(17.4, 24.2, 10.6, 17.2)
@@ -365,8 +352,7 @@ def kantarely():
     for ii in range(18, 22):
         plate_j(30.0, ii + .15, ii + .85, .32, .98, '#ffffff', key, glow=True)
     car(23.3, 29.9, 'j')
-    refletor(23.8, 26.0, 3.4, key, (21.0, 28.25), 2)
-    refletor(23.8, 30.9, 3.4, key, (21.0, 28.25), 2)
+    refletor(23.8, 30.9, 3.1, key, (21.0, 28.25))
     tree(19, 31, .9, key); tree(21, 31, .9, key)
     if os.environ.get('JL_KANTARELY_READY') != '1':
         kantarely_reforma(key)
@@ -485,7 +471,7 @@ def quadra():
             jj = 28.19 + side * (.06 + n * .043)
             cube(37.24, jj, .13 + n * .16, '#efefe9', di=.062, dj=.062, dk=.19, venue=key)
     tree(36, 31, 1, key); tree(32, 31, .9, key)
-    for (ri, rj) in [(32.1, 25.95), (36.7, 25.95), (32.1, 30.6), (36.7, 30.6)]:
+    for (ri, rj) in [(32.1, 25.95), (36.7, 30.6)]:
         refletor(ri, rj, 4.9, key, (34.5, 28.25))
     anchors[key] = P(*tp(34.5, 28.25), 5.1)
     venue_bounds[key] = vb(31.4, 38.2, 25.6, 31.8)
