@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111e35">
+  <title>Apresentação · Joga Lajes</title>
+  <style>
+    :root {
+      color: #13223b;
+      background: #eef3f9;
+      font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+      color-scheme: light;
+      --line: #c9d6e8;
+      --blue: #2155bc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: wait; opacity: .55; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #3973e1; outline-offset: 3px; }
+    h1, h2, p { margin: 0; }
+    .masthead { min-height: 58px; display: flex; align-items: center; background: #111e35; color: #fff; }
+    .masthead div { width: min(100% - 32px, 1020px); margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .masthead strong { letter-spacing: -.04em; }
+    .masthead a { color: #d4e4ff; font-size: 13px; text-underline-offset: 3px; }
+    main { width: min(100% - 32px, 1020px); margin: auto; display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 430px); gap: clamp(25px, 6vw, 80px); padding-block: 25px 27px; }
+    .console { align-self: center; }
+    h1 { font-size: clamp(29px, 4vw, 42px); letter-spacing: -.055em; line-height: 1.08; }
+    .intro { color: #4c5e77; margin-top: 7px; font-size: 14px; line-height: 1.45; }
+    .settings { margin: 16px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(119px, .6fr); gap: 8px; }
+    .settings label, .settings .field { display: grid; gap: 3px; min-width: 0; font-size: 13px; font-weight: 800; }
+    .settings .event-name, .settings small { grid-column: 1 / -1; }
+    .settings small { color: #4c5e77; font-size: 12px; }
+    .settings :is(input, select) { width: 100%; min-width: 0; min-height: 42px; padding: 7px 10px; border: 2px solid #7189aa; border-radius: 10px; background: white; color: #13223b; font-size: 16px; font-weight: 500; }
+    .scenarios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .scenario {
+      text-align: left; background: white; color: #13223b; border: 1px solid var(--line);
+      border-radius: 12px; display: grid; grid-template-columns: 33px 1fr 15px; gap: 9px;
+      align-items: center; padding: 7px 10px; min-height: 54px;
+    }
+    .scenario:hover, .scenario[aria-pressed="true"] { border-color: #4376d9; background: #e6efff; }
+    .scenario strong { display: block; font-size: 14px; }
+    .scenario small { display: block; color: #4b5d77; font-size: 11px; margin-top: 2px; }
+    .glyph { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 9px; background: #e4eeff; color: #2155bc; }
+    .glyph.event { background: #fbe6f1; color: #9b326a; }
+    .glyph.free { background: #ddf3e8; color: #176946; }
+    .glyph.works { background: #fff0d2; color: #83531a; }
+    .glyph svg { width: 20px; height: 20px; }
+    .arrow { font-weight: 800; color: var(--blue); }
+    .actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .reset { min-height: 38px; background: transparent; border: 1px solid #8fa4c1; border-radius: 9px; color: #263d5f; padding: 5px 12px; font-size: 13px; font-weight: 700; }
+    .reset:hover { background: #e1ebf9; }
+    .pending-nav { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+    .pending-nav[hidden] { display: none; }
+    .pending-nav .reset { background: #e6efff; }
+    .demo-login { margin-top: 15px; border-top: 1px solid var(--line); padding-top: 10px; }
+    .demo-login summary { cursor: pointer; font-weight: 800; font-size: 14px; }
+    .demo-login p { font-size: 12px; color: #4c5e77; margin-top: 4px; }
+    .credentials { display: grid; gap: 5px; margin-top: 7px; }
+    .credentials > div { display: grid; grid-template-columns: 78px minmax(0,1fr) auto; align-items: center; gap: 6px; font-size: 12px; }
+    .credentials input { width: 100%; padding: 5px 8px; min-height: 33px; color: #13223b; background: #fff; border: 1px solid #8198b9; border-radius: 6px; user-select: all; font-variant-numeric: tabular-nums; }
+    .credentials button { min-height: 33px; }
+    #feedback { font-size: 12px; color: #405676; }
+    .preview { width: min(100%, 410px); justify-self: center; align-self: start; position: sticky; top: 12px; }
+    .preview h2 { font-size: 12px; color: #465c79; letter-spacing: .035em; margin: 0 0 7px; }
+    .device { border: 7px solid #142039; border-radius: 24px; overflow: hidden; background: #e7edf7; box-shadow: 0 16px 48px #253b602d; }
+    iframe { display: block; width: 100%; height: clamp(585px, calc(100vh - 132px), 800px); height: clamp(585px, calc(100svh - 132px), 800px); border: 0; }
+    @media (max-width: 720px) {
+      main { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 20px; max-width: 475px; }
+      .preview { width: 100%; position: static; }
+      .scenarios { grid-template-columns: minmax(0, 1fr); }
+      .device { border-width: 4px; }
+      iframe { height: min(700px, max(595px, 91svh)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead"><div><strong>JOGA LAJES</strong><a href="Joga-Lajes.html">Abrir app sem os controles</a></div></header>
+  <main>
+    <section class="console" aria-labelledby="title">
+      <h1 id="title">Modo apresentação</h1>
+      <p class="intro">Dispare um aviso e veja o resultado no app. As simulações não alteram a agenda.</p>
+      <div class="settings">
+        <label class="event-name">Nome do evento<input type="text" id="event-name" maxlength="80" value="Campeonato de Blocos"></label>
+        <div class="field"><label for="notice-venue">Polo</label><select id="notice-venue">
+          <option value="">Polo do cenário</option>
+          <option value="alto">Quadra Alto da Beleza</option>
+          <option value="central">Quadra Central</option>
+          <option value="caninde">Ginásio Canindé</option>
+          <option value="kantarely">Ginásio Kantarely</option>
+          <option value="estadio">Estádio Municipal</option>
+        </select></div>
+        <label>Horário da simulação<input type="time" id="notice-time" required aria-describedby="time-help"></label>
+        <small id="time-help">Informe o término para eventos em andamento e para a reabertura.</small>
+      </div>
+      <div class="scenarios" id="scenarios" role="group" aria-label="Avisos para simular"></div>
+      <div id="pending-nav" class="pending-nav" role="group" aria-label="Etapas da aprovação" hidden>
+        <button class="reset" type="button" data-scenario="pending-admin">Abrir painel da Secretaria</button>
+        <button class="reset" type="button" data-scenario="pending-requests">Ver minhas reservas</button>
+      </div>
+      <div class="actions">
+        <button class="reset" type="button" data-scenario="reset" disabled>Limpar simulação</button>
+        <p id="feedback" role="status">Carregando o app…</p>
+      </div>
+      <details class="demo-login" open>
+        <summary>Login de demonstração</summary>
+        <p>Para entrar como morador, use CPF e WhatsApp. O código também abre o painel da Secretaria.</p>
+        <div class="credentials">
+          <div><label for="demo-cpf">CPF</label><input id="demo-cpf" value="111.444.777-35" readonly><button class="reset" type="button" data-copy="demo-cpf" aria-label="Copiar CPF">Copiar</button></div>
+          <div><label for="demo-phone">WhatsApp</label><input id="demo-phone" value="(84) 90000-0000" readonly><button class="reset" type="button" data-copy="demo-phone" aria-label="Copiar WhatsApp">Copiar</button></div>
+          <div><label for="demo-code">Código</label><input id="demo-code" value="246810" readonly><button class="reset" type="button" data-copy="demo-code" aria-label="Copiar código">Copiar</button></div>
+        </div>
+        <p id="copy-feedback" role="status"></p>
+      </details>
+    </section>
+    <section class="preview" aria-labelledby="preview-title">
+      <h2 id="preview-title">Prévia do aplicativo</h2>
+      <div class="device"><iframe id="app" title="Joga Lajes na apresentação"></iframe></div>
+    </section>
+  </main>
+  <script>
+    const scenarios = [
+      ["event", "Evento especial", "Anúncio com o nome, o polo e o horário", "event"],
+      ["event-live", "Evento em andamento", "Ícone animado no polo escolhido", "event"],
+      ["reopening", "Reabertura do Ginásio Kantarely", "Revela o ginásio pronto e libera reservas de teste", "works"],
+      ["pending", "Simular reserva pendente", "Mostra a análise pela Secretaria", "clock"],
+      ["reminder", "Lembrete de reserva", "Aviso de horário próximo", "clock"],
+      ["confirmed", "Reserva confirmada", "Confirmação da reserva para o público", "free"],
+      ["released", "Novo horário disponível", "Aviso de vaga liberada", "free"],
+      ["maintenance", "Aviso de reforma", "Aviso de indisponibilidade temporária", "works"],
+    ];
+    const glyphs = {
+      event: '<path d="m4 20 3-10 7 7-10 3Zm9-14 1-3m3 6 4-1m-4 5 3 2M10 7 9 4m7 0 2 1"/>',
+      clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+      free: '<circle cx="12" cy="12" r="8"/><path d="m8 12 2.5 2.5L16 9"/>',
+      works: '<path d="M4 8h16v6H4zm2 6v5m12-5v5M7 14l4-6m2 6 4-6"/>',
+    };
+    const app = document.querySelector("#app");
+    const time = document.querySelector("#notice-time");
+    const venue = document.querySelector("#notice-venue");
+    const eventName = document.querySelector("#event-name");
+    const feedback = document.querySelector("#feedback");
+    const formatter = new Intl.DateTimeFormat("pt-BR", {
+      timeZone: "America/Fortaleza", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    });
+    time.value = formatter.format(new Date(Date.now() + 3600000));
+    document.querySelector("#scenarios").innerHTML = scenarios.map(([id, title, detail, glyph]) =>
+      `<button class="scenario" type="button" data-scenario="${id}" aria-pressed="false" disabled>
+        <span class="glyph ${glyph}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${glyphs[glyph]}</svg></span>
+        <span><strong>${title}</strong><small>${detail}</small></span><span class="arrow" aria-hidden="true">›</span>
+      </button>`).join("");
+    app.addEventListener("load", () => {
+      for (const button of document.querySelectorAll("[data-scenario]")) button.disabled = false;
+      feedback.textContent = "Pronto para apresentar.";
+    });
+    app.src = "Joga-Lajes.html#apresentacao";
+    document.addEventListener("click", ({ target }) => {
+      const button = target.closest("button[data-scenario]");
+      if (!button || button.disabled) return;
+      const scenario = button.dataset.scenario;
+      if (!["reset", "pending-admin", "pending-requests"].includes(scenario) && !time.reportValidity()) return;
+      app.contentWindow.postMessage({
+        type: "joga-lajes:simulate", scenario, time: time.value, venue: venue.value, name: eventName.value,
+      }, "*");
+    });
+    window.addEventListener("message", ({ source, data }) => {
+      if (source !== app.contentWindow || data?.type !== "joga-lajes:simulated") return;
+      if (data.error) { feedback.textContent = data.error; return; }
+      if (!["pending-admin", "pending-requests"].includes(data.scenario)) {
+        document.querySelector("#pending-nav").hidden = data.scenario !== "pending";
+        for (const button of document.querySelectorAll(".scenario")) {
+          button.setAttribute("aria-pressed", String(button.dataset.scenario === data.scenario));
+        }
+      }
+      const progress = { reset: "Simulação limpa.", pending: "Pedido exibido em Minhas reservas.",
+        "pending-admin": "Use o painel do app para aprovar ou recusar.", "pending-requests": "Resultado exibido em Minhas reservas." };
+      feedback.textContent = progress[data.scenario] || "Aviso exibido no app.";
+      if (window.matchMedia("(max-width: 720px)").matches && data.scenario !== "reset") {
+        document.querySelector(".preview").scrollIntoView({ block: "start" });
+      }
+    });
+    document.querySelector(".credentials").addEventListener("click", async ({ target }) => {
+      const button = target.closest("[data-copy]");
+      if (!button) return;
+      const input = document.getElementById(button.dataset.copy);
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(input.value);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        input.focus();
+        input.select();
+        try { copied = document.execCommand("copy"); } catch {}
+      }
+      document.getElementById("copy-feedback").textContent = copied ? "Copiado." : "Texto selecionado para copiar.";
+    });
+  </script>
+</body>
+</html>

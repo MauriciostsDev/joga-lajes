@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Joga Lajes — painel da secretaria</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563eb}a:hover{color:#1d4ed8}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; background: #f6f8fb; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0f172a; font-variant-numeric: tabular-nums">
+
+<aside style="flex: 1 1 248px; max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; padding: 24px 16px; background: #0f172a; color: #e2e8f0">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+<span style="display: flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 11px; background: #2563eb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.2l3.6 2.6-1.4 4.2H9.8L8.4 9.8z" fill="#fff"/><path d="M12 7.2V2.6M15.6 9.8l4.3-1.6M14.2 14l2.7 3.9M9.8 14l-2.7 3.9M8.4 9.8L4.1 8.2"/></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.01em; color: #ffffff">JOGA<span style="color: #93c5fd"> LAJES</span></span>
+<span style="font-size: 12px; font-weight: 600; color: #94a3b8">Painel da Secretaria</span>
+</div>
+</div>
+<nav aria-label="Seções do painel" style="display: flex; flex-direction: column; gap: 4px">
+<a href="#agenda" style="display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 12px; background: rgba(59,130,246,.16); color: #bfdbfe; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+<a href="#reservas" style="display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 12px; color: #cbd5e1; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4z"/></svg>Reservas</a>
+<a href="#locais" style="display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 12px; color: #cbd5e1; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Locais e horários</a>
+<a href="#bloqueios" style="display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 12px; color: #cbd5e1; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Bloqueios</a>
+<a href="#relatorios" style="display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 12px; color: #cbd5e1; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Relatórios de uso</a>
+</nav>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px; background: #1e293b; border-radius: 14px">
+<span style="display: flex; flex: none; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; background: #2563eb; color: #ffffff; font-size: 14px; font-weight: 800">MS</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<strong style="font-size: 14px; font-weight: 700; color: #ffffff">Marcelo Salviano</strong>
+<span style="font-size: 12px; color: #94a3b8">Secretário · administrador</span>
+</div>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; padding: 32px clamp(16px, 3vw, 40px) 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em">Agenda de hoje</h1>
+<span style="display: inline-flex; padding: 4px 9px; background: #fef3c7; color: #92400e; border-radius: 999px; font-size: 11.5px; font-weight: 700">Dados de exemplo</span>
+</div>
+<span style="font-size: 14px; font-weight: 500; color: #475569">Terça, 8 de dezembro · atualizado às 09:20</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>Exportar planilha</button>
+<button type="button" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: #2563eb; color: #ffffff; border: 0; border-radius: 12px; box-shadow: 0 6px 16px rgba(37,99,235,.28); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Bloquear horário</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px">
+<span style="font-size: 13px; font-weight: 600; color: #475569">Reservas hoje</span>
+<strong style="font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -.02em">26</strong>
+<span style="font-size: 12.5px; font-weight: 600; color: #64748b">nos 4 locais</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px">
+<span style="font-size: 13px; font-weight: 600; color: #475569">Ocupação nos últimos 7 dias</span>
+<strong style="font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -.02em">48%</strong>
+<span style="font-size: 12.5px; font-weight: 600; color: #64748b">pico entre 18h e 21h</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px">
+<span style="font-size: 13px; font-weight: 600; color: #475569">Bloqueios ativos</span>
+<strong style="font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -.02em">3</strong>
+<span style="font-size: 12.5px; font-weight: 600; color: #64748b">evento no Ginásio Canindé</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px">
+<span style="font-size: 13px; font-weight: 600; color: #475569">Pessoas cadastradas</span>
+<strong style="font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -.02em">412</strong>
+<span style="font-size: 12.5px; font-weight: 600; color: #64748b">login por CPF + celular</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section id="agenda" aria-labelledby="agenda-titulo" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 22px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="agenda-titulo" style="margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em">Grade por local</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; font-weight: 600; color: #475569">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #fecaca"></span>Reservado</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #cbd5e1"></span>Bloqueado</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 3px; border: 1.5px dashed #cbd5e1"></span>Livre</span>
+</div>
+</div>
+<div style="overflow-x: auto">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 700px">
+<div style="display: grid; grid-template-columns: 56px repeat(4, minmax(0, 1fr)); gap: 6px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0">
+<span></span>
+<sc-for list="{{locais}}" as="l" hint-placeholder-count="4">
+<span style="display: flex; align-items: center; gap: 8px; min-width: 0">
+<span style="display: block; flex: none; width: 40px; height: 34px; border-radius: 9px; background: #f1f5f9; overflow: hidden"><sc-if value="{{l.is_kantarely}}"><img src="local-kantarely.svg" alt="" style="width: 40px; height: 34px; object-fit: cover; display: block"></sc-if><sc-if value="{{l.is_caninde}}"><img src="local-caninde.svg" alt="" style="width: 40px; height: 34px; object-fit: cover; display: block"></sc-if><sc-if value="{{l.is_estadio}}"><img src="local-estadio.svg" alt="" style="width: 40px; height: 34px; object-fit: cover; display: block"></sc-if><sc-if value="{{l.is_quadra}}"><img src="local-quadra.svg" alt="" style="width: 40px; height: 34px; object-fit: cover; display: block"></sc-if></span>
+<span style="display: flex; flex-direction: column; min-width: 0"><strong style="font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.nome}}</strong><span style="font-size: 11.5px; font-weight: 600; color: #64748b">{{l.ocup}} ocupado</span></span>
+</span>
+</sc-for>
+</div>
+<sc-for list="{{linhas}}" as="r" hint-placeholder-count="15">
+<div style="display: grid; grid-template-columns: 56px repeat(4, minmax(0, 1fr)); gap: 6px; opacity: {{r.op}}">
+<span style="display: flex; align-items: center; font-size: 13px; font-weight: 700; color: #475569">{{r.hora}}</span>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4">
+<span style="display: flex; align-items: center; height: 32px; padding: 0 10px; box-sizing: border-box; background: {{c.bg}}; border: 1.5px {{c.bs}} {{c.bd}}; border-radius: 8px; font-size: 12px; font-weight: 700; color: {{c.fg}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.txt}}</span>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="locais" aria-labelledby="locais-titulo" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 22px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px">
+<h2 id="locais-titulo" style="margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em">Locais</h2>
+<sc-for list="{{locais}}" as="l" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #f8fafc; border-radius: 16px">
+<div style="display: flex; gap: 12px; align-items: center">
+<span style="display: block; flex: none; width: 72px; height: 60px; border-radius: 12px; background: #eef2f7; overflow: hidden"><sc-if value="{{l.is_kantarely}}"><img src="local-kantarely.svg" alt="" style="width: 72px; height: 60px; object-fit: cover; display: block"></sc-if><sc-if value="{{l.is_caninde}}"><img src="local-caninde.svg" alt="" style="width: 72px; height: 60px; object-fit: cover; display: block"></sc-if><sc-if value="{{l.is_estadio}}"><img src="local-estadio.svg" alt="" style="width: 72px; height: 60px; object-fit: cover; display: block"></sc-if><sc-if value="{{l.is_quadra}}"><img src="local-quadra.svg" alt="" style="width: 72px; height: 60px; object-fit: cover; display: block"></sc-if></span>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<strong style="font-size: 13.5px; font-weight: 800; line-height: 1.25">{{l.full}}</strong>
+<span style="font-size: 12px; font-weight: 600; color: #64748b">{{l.modal}}</span>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="position: relative; flex: 1; height: 8px; border-radius: 4px; background: #e2e8f0; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{l.ocup}}; border-radius: 4px; background: #2563eb"></span></span>
+<span style="font-size: 12px; font-weight: 700; color: #475569">{{l.ocup}} hoje</span>
+</div>
+</div>
+</sc-for>
+</section>
+</div>
+
+<section id="reservas" aria-labelledby="prox-titulo" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="prox-titulo" style="margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em">Próximas reservas</h2>
+<label style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; color: #64748b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Buscar por nome ou CPF" aria-label="Buscar reserva por nome ou CPF" style="width: 200px; border: 0; background: transparent; font: inherit; font-size: 13.5px; color: #0f172a; outline: none"></label>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 760px; font-size: 14px">
+<thead>
+<tr>
+<th scope="col" style="width: 10%; padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700; color: #64748b; background: #f8fafc; border-bottom: 1px solid #e2e8f0">Horário</th>
+<th scope="col" style="width: 25%; padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700; color: #64748b; background: #f8fafc; border-bottom: 1px solid #e2e8f0">Local</th>
+<th scope="col" style="width: 15%; padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700; color: #64748b; background: #f8fafc; border-bottom: 1px solid #e2e8f0">Pessoa</th>
+<th scope="col" style="width: 15%; padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700; color: #64748b; background: #f8fafc; border-bottom: 1px solid #e2e8f0">CPF</th>
+<th scope="col" style="width: 11%; padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700; color: #64748b; background: #f8fafc; border-bottom: 1px solid #e2e8f0">Modalidade</th>
+<th scope="col" style="width: 12%; padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700; color: #64748b; background: #f8fafc; border-bottom: 1px solid #e2e8f0">Status</th>
+<th scope="col" style="width: 12%; padding: 10px 14px; text-align: right; font-size: 12px; font-weight: 700; color: #64748b; background: #f8fafc; border-bottom: 1px solid #e2e8f0">Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 14px; text-align: left; font-size: 14px; font-weight: 800; border-bottom: 1px solid #eef2f7">10:00</th>
+<td style="padding: 14px; font-weight: 600; border-bottom: 1px solid #eef2f7">Ginásio Flávio Kantarely</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Carlos M.</td>
+<td style="padding: 14px; color: #64748b; border-bottom: 1px solid #eef2f7">***.317.***-**</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Vôlei</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7"><span style="display: inline-flex; padding: 3px 9px; background: #dcfce7; color: #166534; border-radius: 999px; font-size: 12px; font-weight: 700">Confirmada</span></td>
+<td style="padding: 14px; text-align: right; border-bottom: 1px solid #eef2f7"><button type="button" style="height: 36px; padding: 0 12px; background: transparent; color: #b91c1c; border: 1px solid #fecaca; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Cancelar</button></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px; text-align: left; font-size: 14px; font-weight: 800; border-bottom: 1px solid #eef2f7">10:00</th>
+<td style="padding: 14px; font-weight: 600; border-bottom: 1px solid #eef2f7">Ginásio Francisco Canindé Pereira</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Júlia S.</td>
+<td style="padding: 14px; color: #64748b; border-bottom: 1px solid #eef2f7">***.905.***-**</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Futsal</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7"><span style="display: inline-flex; padding: 3px 9px; background: #dcfce7; color: #166534; border-radius: 999px; font-size: 12px; font-weight: 700">Confirmada</span></td>
+<td style="padding: 14px; text-align: right; border-bottom: 1px solid #eef2f7"><button type="button" style="height: 36px; padding: 0 12px; background: transparent; color: #b91c1c; border: 1px solid #fecaca; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Cancelar</button></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px; text-align: left; font-size: 14px; font-weight: 800; border-bottom: 1px solid #eef2f7">11:00</th>
+<td style="padding: 14px; font-weight: 600; border-bottom: 1px solid #eef2f7">Campo Severino Moura do Vale</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Pedro A.</td>
+<td style="padding: 14px; color: #64748b; border-bottom: 1px solid #eef2f7">***.226.***-**</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Futebol</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7"><span style="display: inline-flex; padding: 3px 9px; background: #dcfce7; color: #166534; border-radius: 999px; font-size: 12px; font-weight: 700">Confirmada</span></td>
+<td style="padding: 14px; text-align: right; border-bottom: 1px solid #eef2f7"><button type="button" style="height: 36px; padding: 0 12px; background: transparent; color: #b91c1c; border: 1px solid #fecaca; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Cancelar</button></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px; text-align: left; font-size: 14px; font-weight: 800; border-bottom: 1px solid #eef2f7">11:00</th>
+<td style="padding: 14px; font-weight: 600; border-bottom: 1px solid #eef2f7">Ginásio Flávio Kantarely</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Rafaela C.</td>
+<td style="padding: 14px; color: #64748b; border-bottom: 1px solid #eef2f7">***.640.***-**</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Futsal</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7"><span style="display: inline-flex; padding: 3px 9px; background: #dcfce7; color: #166534; border-radius: 999px; font-size: 12px; font-weight: 700">Confirmada</span></td>
+<td style="padding: 14px; text-align: right; border-bottom: 1px solid #eef2f7"><button type="button" style="height: 36px; padding: 0 12px; background: transparent; color: #b91c1c; border: 1px solid #fecaca; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Cancelar</button></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px; text-align: left; font-size: 14px; font-weight: 800; border-bottom: 1px solid #eef2f7">12:00</th>
+<td style="padding: 14px; font-weight: 600; border-bottom: 1px solid #eef2f7">Ginásio Flávio Kantarely</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Lucas F.</td>
+<td style="padding: 14px; color: #64748b; border-bottom: 1px solid #eef2f7">***.118.***-**</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Vôlei</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7"><span style="display: inline-flex; padding: 3px 9px; background: #dcfce7; color: #166534; border-radius: 999px; font-size: 12px; font-weight: 700">Confirmada</span></td>
+<td style="padding: 14px; text-align: right; border-bottom: 1px solid #eef2f7"><button type="button" style="height: 36px; padding: 0 12px; background: transparent; color: #b91c1c; border: 1px solid #fecaca; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Cancelar</button></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 14px; text-align: left; font-size: 14px; font-weight: 800; border-bottom: 1px solid #eef2f7">19:00</th>
+<td style="padding: 14px; font-weight: 600; border-bottom: 1px solid #eef2f7">Ginásio Francisco Canindé Pereira</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Secretaria</td>
+<td style="padding: 14px; color: #64748b; border-bottom: 1px solid #eef2f7">—</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7">Evento</td>
+<td style="padding: 14px; border-bottom: 1px solid #eef2f7"><span style="display: inline-flex; padding: 3px 9px; background: #e2e8f0; color: #334155; border-radius: 999px; font-size: 12px; font-weight: 700">Bloqueio</span></td>
+<td style="padding: 14px; text-align: right; border-bottom: 1px solid #eef2f7"><button type="button" style="height: 36px; padding: 0 12px; background: transparent; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Editar</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const booked = (li, h) => ((h + 3 * h * h + 2 * li) % 11) < 5;
+    const nomes = ['Carlos M.', 'Júlia S.', 'Pedro A.', 'Rafaela C.', 'Lucas F.', 'Bia T.', 'Diego R.', 'Marina P.', 'Igor N.', 'Lara V.', 'Tiago B.'];
+    const pad = (n) => (n < 10 ? '0' : '') + n + ':00';
+    const L = [
+      { id: 'kantarely', nome: 'Kantarely', full: 'Ginásio Flávio Kantarely', modal: 'Vôlei · Futsal' },
+      { id: 'caninde', nome: 'Canindé Pereira', full: 'Ginásio Francisco Canindé Pereira', modal: 'Vôlei · Futsal' },
+      { id: 'estadio', nome: 'Estádio Municipal', full: 'Campo Severino Moura do Vale', modal: 'Futebol' },
+      { id: 'quadra', nome: 'Quadra Central', full: 'Quadra Central Manoel Procópio', modal: 'Vôlei · Futsal' }
+    ];
+    const ocupadas = [0, 0, 0, 0];
+    let k = 0;
+    const linhas = [];
+    for (let h = 7; h <= 21; h++) {
+      const cells = [0, 1, 2, 3].map((li) => {
+        if (li === 1 && h >= 19) { ocupadas[li]++; return { txt: 'Bloqueado · evento', bg: '#e2e8f0', bd: '#cbd5e1', bs: 'solid', fg: '#334155' }; }
+        if (booked(li, h)) { ocupadas[li]++; const n = nomes[k % nomes.length]; k++; return { txt: n, bg: '#fee2e2', bd: '#fecaca', bs: 'solid', fg: '#991b1b' }; }
+        return { txt: 'Livre', bg: '#ffffff', bd: '#e2e8f0', bs: 'dashed', fg: '#94a3b8' };
+      });
+      linhas.push({ hora: pad(h), op: h < 9 ? 0.45 : 1, cells });
+    }
+    const locais = L.map((l, li) => ({ ...l, is_kantarely: l.id === 'kantarely', is_caninde: l.id === 'caninde', is_estadio: l.id === 'estadio', is_quadra: l.id === 'quadra', ocup: Math.round(ocupadas[li] / 15 * 100) + '%' }));
+    return { locais, linhas };
+  }
+}
+</script>
+</body>
+</html>

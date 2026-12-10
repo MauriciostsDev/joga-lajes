@@ -1,0 +1,146 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Admin.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "is_interactive": true,
+      "title": "8 · Painel da Secretaria (web)",
+      "w": 1440,
+      "x": 0,
+      "y": 1264
+    },
+    "Confirmar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "5 · Confirmar reserva",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Horarios.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "4 · Horários do ginásio",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Login.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "1 · Entrar (CPF + telefone)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "2 · Mapa cinza — dia (protótipo clicável)",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "MapaNoite.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "3 · Mapa cinza — noite",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "ModoLeve.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "7 · Modo leve 2D (fallback)",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "Sucesso.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 36,
+      "title": "6 · Reserva confirmada",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "Main8bit.dc.html": {
+      "x": 1520,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Versão anterior · Mapa 8 bits (para comparar)",
+      "is_interactive": true,
+      "radius": 36
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-08T23:35:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t_app",
+    "t_admin",
+    "decidir"
+  ],
+  "notes": {
+    "decidir": {
+      "fill": "orange",
+      "size": 24,
+      "text": "A DECIDIR\n\n• Regra de cancelamento / falta (no-show)\n• Mostrar o nome de quem reservou no horário ocupado, ou só \"Reservado\"?\n• Horário de funcionamento real de cada local (usei 07h–22h)\n• Confirmar: \"Campo Severino Moura do Vale\" = Estádio Municipal?\n• Posição exata do Ginásio Canindé Pereira na maquete (Av. José Militão)",
+      "w": 340,
+      "x": 3290,
+      "y": 0
+    },
+    "t_admin": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Painel da Secretaria de Esportes",
+      "w": 240,
+      "x": 0,
+      "y": 964
+    },
+    "t_app": {
+      "kind": "title1",
+      "maxW": 3210,
+      "text": "Joga Lajes — app do jogador",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t_8bit": {
+      "x": 1520,
+      "y": 964,
+      "text": "Para comparar: estilo 8 bits",
+      "kind": "title1",
+      "maxW": 900
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Login.dc.html",
+    "MapaNoite.dc.html",
+    "Horarios.dc.html",
+    "Confirmar.dc.html",
+    "Sucesso.dc.html",
+    "ModoLeve.dc.html",
+    "Admin.dc.html",
+    "Main8bit.dc.html"
+  ],
+  "pages": [],
+  "title": "Joga Lajes — agendamento de quadras"
+}
