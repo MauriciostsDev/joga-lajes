@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111e35">
-  <title>Apresentação · Joga Lajes</title>
+  <title>Apresentação · Domus Lajes</title>
   <style>
     :root {
       color: #13223b;
@@ -29,6 +29,11 @@
     .console { align-self: center; }
     h1 { font-size: clamp(29px, 4vw, 42px); letter-spacing: -.055em; line-height: 1.08; }
     .intro { color: #4c5e77; margin-top: 7px; font-size: 14px; line-height: 1.45; }
+    #video { margin: 12px 0; }
+    #video summary { color: #194cb6; font-weight: 700; cursor: pointer; }
+    #video video { display: block; width: auto; max-width: 100%; height: min(55vh, 520px); margin: 12px auto; border-radius: 12px; background: #10282d; }
+    .chapters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chapters button { border: 1px solid #b7c7db; border-radius: 8px; padding: 7px 10px; color: #203754; background: #f2f5fa; }
     .settings { margin: 16px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(119px, .6fr); gap: 8px; }
     .settings label, .settings .field { display: grid; gap: 3px; min-width: 0; font-size: 13px; font-weight: 800; }
     .settings .event-name, .settings small { grid-column: 1 / -1; }
@@ -77,11 +82,19 @@
   </style>
 </head>
 <body>
-  <header class="masthead"><div><strong>JOGA LAJES</strong><a href="Joga-Lajes.html">Abrir app sem os controles</a></div></header>
+  <header class="masthead"><div><strong>DOMUS LAJES</strong><a href="Joga-Lajes.html">Abrir app sem os controles</a></div></header>
   <main>
     <section class="console" aria-labelledby="title">
       <h1 id="title">Modo apresentação</h1>
       <p class="intro">Dispare um aviso e veja o resultado no app. As simulações não alteram a agenda.</p>
+      <details id="video"><summary>Assistir ao vídeo de apresentação</summary>
+        <video controls playsinline preload="none" aria-label="Apresentação do Domus Lajes" src="domus-lajes-apresentacao.mp4"></video>
+        <nav class="chapters" aria-label="Capítulos do vídeo">
+          <button type="button" data-at="7.6">Cadastro</button><button type="button" data-at="19.8">Reserva</button>
+          <button type="button" data-at="32.6">Secretaria</button><button type="button" data-at="57.6">Resposta</button>
+          <button type="button" data-at="73.3">Evento noturno</button>
+        </nav>
+      </details>
       <div class="settings">
         <label class="event-name">Nome do evento<input type="text" id="event-name" maxlength="80" value="Campeonato de Blocos"></label>
         <div class="field"><label for="notice-venue">Polo</label><select id="notice-venue">
@@ -117,10 +130,20 @@
     </section>
     <section class="preview" aria-labelledby="preview-title">
       <h2 id="preview-title">Prévia do aplicativo</h2>
-      <div class="device"><iframe id="app" title="Joga Lajes na apresentação"></iframe></div>
+      <div class="device"><iframe id="app" title="Domus Lajes na apresentação"></iframe></div>
     </section>
   </main>
   <script>
+    const showcase = document.querySelector("#video");
+    const player = showcase.querySelector("video");
+    if (location.hash === "#video") showcase.open = true;
+    showcase.addEventListener("toggle", () => { if (!showcase.open) player.pause(); });
+    showcase.querySelector(".chapters").addEventListener("click", ({ target }) => {
+      const button = target.closest("[data-at]");
+      if (!button) return;
+      player.currentTime = Number(button.dataset.at);
+      player.play().catch(() => player.focus());
+    });
     const scenarios = [
       ["alto-noite", "Show no Alto da Beleza", "Prévia às 20h com holofotes brancos em movimento", "event"],
       ["event", "Evento especial", "Anúncio com o nome, o polo e o horário", "event"],

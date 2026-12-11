@@ -117,7 +117,7 @@
     "t_app": {
       "kind": "title1",
       "maxW": 3210,
-      "text": "Joga Lajes — app do jogador",
+      "text": "Domus Lajes — app do jogador",
       "w": 240,
       "x": 0,
       "y": -300
@@ -142,5 +142,5 @@
     "Main8bit.dc.html"
   ],
   "pages": [],
-  "title": "Joga Lajes — agendamento de quadras"
+  "title": "Domus Lajes — agendamento de quadras"
 }

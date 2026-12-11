@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#eff3fa" />
-    <title>Joga Lajes — demonstração de agendamento</title>
+    <title>Domus Lajes — demonstração de agendamento</title>
     <!--
 Some of the files packed into this page (the embedded font data in this file) are font files downloaded unchanged from Google Fonts (fonts.gstatic.com) when the page was saved. Google Fonts serves each family in pieces, one file per range of characters, so these may not be complete families. Each family’s license follows and still applies to its files. If you pass this file on, keep this comment in it.
 
@@ -1447,7 +1447,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="M12 5v14M3 9h4v6H3m18-6h-4v6h4" />
               <circle cx="12" cy="12" r="2.5" /></svg></span
-          ><span>JOGA <b>LAJES</b></span></span
+          ><span>DOMUS <b>LAJES</b></span></span
         >
         <div class="tools">
           <button class="btn" type="button" data-action="night" aria-label="Alternar modo noturno"><span id="sun">☀</span><span id="clock"></span></button
@@ -1465,7 +1465,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
       <nav class="nav frame" aria-label="Navegação principal" id="nav"></nav>
     </header>
     <main class="frame" id="main"></main>
-    <footer>Joga Lajes · Protótipo com dados de exemplo</footer>
+    <footer>Domus Lajes · Protótipo com dados de exemplo</footer>
     <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
     <script>
       "use strict";
@@ -1809,7 +1809,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         if (reopenedInPresentation(venue) && state.page === "map") {
           if (from <= Date.now()) return "Encerrado";
           const to = timestamp(day, minutes(hour + duration));
-          return rehearsal.bookings.some(record => record.status === "Aprovada" && recordStart(record) < to && recordEnd(record) > from)
+          return rehearsal.bookings.some(record => ["Pendente", "Aprovada"].includes(record.status) && recordStart(record) < to && recordEnd(record) > from)
             ? "Ocupado" : "Livre";
         }
         if (site(venue)?.maintenance) return "Em reforma";
@@ -1888,7 +1888,8 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         const preview = rehearsal?.event;
         if (reopenedInPresentation(venue.id)) {
           if (rehearsal.reveal) return { text: "Em reforma", tone: "works" };
-          const booking = rehearsal.bookings.find(record => record.status === "Aprovada" && recordStart(record) <= point && recordEnd(record) > point);
+          const booking = rehearsal.bookings.find(record => ["Pendente", "Aprovada"].includes(record.status) && recordStart(record) <= point && recordEnd(record) > point);
+          if (booking?.status === "Pendente") return { text: "Aguardando aprovação", tone: "pending", glyph: "pending" };
           return booking ? liveActivity(booking, recordEnd(booking)) : { text: "Livre agora", tone: "free", glyph: "available" };
         }
         if (venue.maintenance && preview?.venue !== venue.id) return { text: "Em reforma", tone: "works" };
@@ -2294,9 +2295,9 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
       function citizenAccess(mode = "login") {
         authAttempt = null;
         const register = mode === "register";
-        modal(register ? "Criar conta" : "Entrar no Joga Lajes", `<form class="stack auth-form" id="citizen-auth" data-mode="${mode}">
+        modal(register ? "Criar conta" : "Entrar no Domus Lajes", `<form class="stack auth-form" id="citizen-auth" data-mode="${mode}">
     <p class="notice">Use dados fictícios. Este é um protótipo local, e o código aparece aqui na tela.</p>
-    ${register ? '<label class="field">Nome completo<input name="name" class="control" autocomplete="name" required maxlength="120"></label>' : ""}
+    ${register ? '<p>Faça seu cadastro uma única vez. Nas próximas reservas, entre com a mesma conta.</p><label class="field">Nome completo<input name="name" class="control" autocomplete="name" required maxlength="120"></label>' : ""}
     ${authFields(register ? '<label class="field">Endereço <small>Rua, número, bairro, cidade e UF.</small><input name="address" class="control" autocomplete="street-address" required maxlength="220"></label>' : "")}
     ${register ? '<label class="field">E-mail<input name="email" class="control" type="email" autocomplete="email" required maxlength="160"></label>' : ""}
     <p class="error" role="alert" id="form-error"></p>
@@ -2465,15 +2466,16 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
           return;
         }
         const sports = v.sports.length ? v.sports : modes.filter((name) => name !== "Outro");
-        modal(preview ? "Simular reserva" : "Confirmar agendamento", `<form class="stack" id="quick-form" data-day="${state.day}" data-hour="${hour}" data-venue="${v.id}" data-preview="${preview}">
+        modal("Solicitar reserva", `<form class="stack" id="quick-form" data-day="${state.day}" data-hour="${hour}" data-venue="${v.id}" data-preview="${preview}">
     <div class="summary"><strong>${v.name}</strong><p>${shortDate(state.day)} · ${minutes(hour)}–${minutes(hour + quickDuration)}</p></div>
+    <p class="notice">A Secretaria analisa o pedido. Acompanhe a resposta em Minhas reservas.</p>
     <label class="field">Modalidade<select class="control" name="sport" required>
       ${sports.map((name) => `<option ${name === state.filter ? "selected" : ""}>${escape(name)}</option>`).join("")}
     </select></label>
     <label class="field">Quantidade aproximada de participantes<input class="control" name="participants" type="number" required min="1" step="1" inputmode="numeric" ${preview ? 'value="8"' : ""}></label>
     <label class="check"><input type="checkbox" required name="consent">Declaro que sou responsável pelo uso do espaço, comprometendo-me a zelar pelo patrimônio público e cumprir as normas da SEJET.</label>
     <p class="error" role="alert" id="form-error"></p>
-    <div class="step-actions"><button class="btn" type="button" data-action="back-agenda">Voltar</button><button class="btn primary" type="submit">Confirmar reserva</button></div>
+    <div class="step-actions"><button class="btn" type="button" data-action="back-agenda">Voltar</button><button class="btn primary" type="submit">Enviar solicitação</button></div>
   </form>`);
       }
 
@@ -2676,21 +2678,22 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
           return;
         }
         rehearsal.bookings.push(draft);
-        const subtitle = shortDate(draft.startDate) + " · " + draft.startTime + "–" + draft.endTime + " · Ginásio Kantarely";
-        rehearsal.notice = { id: draft.id, title: "Reserva de teste confirmada", subtitle, message: subtitle,
-          glyph: "available", tone: "success", venue: draft.venue };
+        rehearsal.pendingDemo = true;
+        state.adminDay = draft.startDate;
+        dressPendingNotice(draft);
         refreshSpecialEvents();
-        modal("Reserva de teste confirmada", `<div class="stack">
+        modal("Aguardando aprovação", `<div class="stack">
     ${requestDetails(draft)}
-    <p class="notice">A confirmação vale apenas nesta apresentação.</p>
+    <p class="notice">O pedido de teste pode ser analisado no painel da Secretaria.</p>
     <button class="btn primary" type="button" data-action="page" data-id="requests">Ver minhas reservas</button>
+    <button class="btn" type="button" data-action="page" data-id="admin">Analisar no painel da Secretaria</button>
     <button class="btn" type="button" data-action="back-agenda">Voltar à agenda</button>
   </div>`);
       }
 
       function cancelRehearsalReservation(id, confirmed = false) {
         if (!reopenedInPresentation("kantarely")) return;
-        const booking = rehearsal.bookings.find(record => record.id === id && record.status === "Aprovada");
+        const booking = rehearsal.bookings.find(record => record.id === id && ["Pendente", "Aprovada"].includes(record.status));
         if (!booking) return;
         if (!confirmed) {
           modal("Cancelar reserva de teste?", `<div class="stack">
@@ -2714,12 +2717,11 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
       function saveReservation(record) {
         records.push({ ...record, ownerId: currentAccount().id });
         const saved = store();
-        const quick = record.bookingMode === "quick";
-        modal(quick ? "Reserva confirmada" : "Solicitação registrada",
-          `<div class="stack">${quick ? tag("Confirmada") : tag("Pendente", "pending")}
+        modal("Solicitação enviada",
+          `<div class="stack">${tag("Aguardando aprovação", "pending")}
       ${requestDetails(record)}
       <p class="notice">${saved
-        ? quick ? "Seu bloco de duas horas está reservado nesta demonstração." : "O pedido fica aguardando análise no painel desta demonstração."
+        ? "Seu pedido foi encaminhado à Secretaria. Acompanhe a decisão em Minhas reservas."
         : "O navegador registrou o pedido nesta sessão. O armazenamento local está indisponível."}</p>
       <button class="btn primary" type="button" data-action="page" data-id="requests">Ver minhas reservas</button>
     </div>`);
@@ -2745,8 +2747,8 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
             .reverse()
             .map(
               (r) => `<article class="panel surface stack">
-      <div class="row">${tag(preview && r.status === "Aprovada" ? "Confirmada" : r.status, r.status === "Pendente" ? "pending" : r.status === "Aprovada" ? "" : "closed")}
-      ${!rehearsal?.pendingDemo && ["Pendente", "Aprovada"].includes(r.status) ? `<button type="button" class="btn danger" data-action="${preview ? "cancel-rehearsal" : "cancel"}" data-id="${escape(r.id)}">Cancelar</button>` : ""}</div>
+      <div class="row">${tag(r.status === "Pendente" ? "Aguardando aprovação" : r.status, r.status === "Pendente" ? "pending" : r.status === "Aprovada" ? "" : "closed")}
+      ${(!rehearsal?.pendingDemo || reopenedInPresentation(r.venue)) && ["Pendente", "Aprovada"].includes(r.status) ? `<button type="button" class="btn danger" data-action="${preview ? "cancel-rehearsal" : "cancel"}" data-id="${escape(r.id)}">Cancelar</button>` : ""}</div>
       ${requestDetails(r)}
     </article>`,
             )
@@ -2768,7 +2770,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
             <div><dt>Endereço</dt><dd>${escape(account.address)}</dd></div></dl>
           <div class="profile-actions"><button class="btn primary" type="button" data-action="page" data-id="requests">Minhas reservas</button>
           <button class="btn" type="button" data-action="sign-out">Sair da conta</button></div>` : `
-          <p>Entre para reservar um horário ou acompanhar seus agendamentos.</p>
+          <p>Cadastre-se uma única vez. Use a mesma conta para pedir horários e acompanhar as respostas da Secretaria.</p>
           <div class="profile-actions"><button class="btn primary" type="button" data-action="auth-switch" data-id="login">Entrar</button>
           <button class="btn" type="button" data-action="auth-switch" data-id="register">Criar conta</button></div>`}</div>
         </article>`;
@@ -2788,7 +2790,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
       }
 
       function adminCell(venue, hour) {
-        if (venue.maintenance) return { tone: "works", label: "Em reforma" };
+        if (venue.maintenance && !reopenedInPresentation(venue.id)) return { tone: "works", label: "Em reforma" };
         const from = timestamp(state.adminDay, minutes(hour));
         const to = timestamp(state.adminDay, minutes(hour + 1));
         const entry = rehearsal?.pendingDemo
@@ -2812,7 +2814,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         const sport = record.sport === "Outro" ? record.otherSport : record.sport;
         const status = record.status;
         const actions = [
-          status === "Pendente" ? `<button class="btn primary" type="button" data-action="approve" data-id="${escape(record.id)}" ${site(record.venue)?.maintenance ? "disabled" : ""}>Aprovar</button>
+          status === "Pendente" ? `<button class="btn primary" type="button" data-action="approve" data-id="${escape(record.id)}" ${site(record.venue)?.maintenance && !reopenedInPresentation(record.venue) ? "disabled" : ""}>Aprovar</button>
             <button class="btn danger" type="button" data-action="reject" data-id="${escape(record.id)}">Recusar</button>` : "",
           status === "Aprovada" && !rehearsal?.pendingDemo ? `<button class="btn danger" type="button" data-action="cancel" data-id="${escape(record.id)}">Cancelar</button>` : "",
         ].join("");
@@ -2853,7 +2855,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
           ["admin-venues", "Locais", "map"], ["admin-program", "Programação", "celebration"], ["admin-blocks", "Bloqueios", "admin"]];
         main.innerHTML = `<div class="secretary-shell">
     <aside class="secretary-sidebar" aria-label="Painel da Secretaria">
-      <div class="secretary-brand"><span>${icon("court")}</span><div><strong>JOGA <b>LAJES</b></strong><small>Painel da Secretaria</small></div></div>
+      <div class="secretary-brand"><span>${icon("court")}</span><div><strong>DOMUS <b>LAJES</b></strong><small>Painel da Secretaria</small></div></div>
       <nav aria-label="Seções da Secretaria">${sections.map(([id, label, glyph]) => `<button type="button" data-action="admin-section" data-id="${id}" ${id === state.adminSection ? 'aria-current="location"' : ""}>${icon(glyph)}${label}</button>`).join("")}</nav>
       <div class="secretary-account"><span class="profile-avatar">SE</span><div><strong>Secretaria de Esportes</strong><small>Acesso demonstrativo</small></div></div>
       <div class="secretary-exit">
@@ -2930,7 +2932,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
         const url = URL.createObjectURL(file);
         const link = document.createElement("a");
         link.href = url;
-        link.download = "agenda-joga-lajes-" + state.adminDay + ".csv";
+        link.download = "agenda-domus-lajes-" + state.adminDay + ".csv";
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
@@ -3415,7 +3417,7 @@ dialog{width:min(100%,480px);max-width:none;max-height:88dvh;inset:auto 0 0;marg
             startTime: minutes(hour),
             endTime: minutes(hour + quickDuration),
           };
-          const record = { ...draft, id, status: "Aprovada", bookingMode: "quick" };
+          const record = { ...draft, id, status: "Pendente", bookingMode: "quick" };
           if (form.dataset.preview === "true") confirmRehearsalReservation(form, record, hour);
           else confirmReservation(form, record);
         }

@@ -1,11 +1,11 @@
-# Joga Lajes — app de agendamento de quadras (MVP / protótipo)
+# Domus Lajes — app de agendamento de quadras (MVP / protótipo)
 
 Proposta de app mobile para a Prefeitura de Lajes/RN: reservar horários em espaços esportivos municipais.
 
 ## Conceito
 - Mapa cinza de Lajes, estilo "ginásio do Pokémon GO": só os locais esportivos têm cor e ficam girando.
 - Tocar no local (a própria construção) leva a câmera até ele e abre a aba lateral de reservas: horários -> confirmar -> sucesso.
-- Login com CPF + telefone; 1 reserva ativa por pessoa; confirmação instantânea.
+- Login com CPF + telefone; 1 reserva ativa por pessoa; cadastro único e aprovação pela Secretaria.
 - Painel admin (Secretário Marcelo Salviano); modo dia/noite; modo leve 2D.
 - Tela: 390x844 (celular).
 
@@ -17,7 +17,7 @@ Proposta de app mobile para a Prefeitura de Lajes/RN: reservar horários em espa
 5. Quadra de Esportes Ricardo Benedito de Almeida (Alto da Beleza) — miniatura ilustrativa no demonstrativo, no topo direito do mapa.
 
 ## Estrutura
-- `prototipo/Joga-Lajes.html` — demonstração interativa para celular em um único arquivo. Abra diretamente no navegador. Reservas rápidas usam blocos de duas horas. Solicitações com data e horário específicos ficam pendentes de análise no painel. O Kantarely está bloqueado para reforma. Os horários são de exemplo, e os registros são salvos no navegador.
+- `prototipo/Joga-Lajes.html` — demonstração interativa para celular em um único arquivo. Abra diretamente no navegador. Reservas rápidas usam blocos de duas horas. Todos os pedidos, inclusive os blocos rápidos, aguardam aprovação no painel da Secretaria. O Kantarely está bloqueado para reforma. Os horários são de exemplo, e os registros são salvos no navegador.
 - `prototipo/Apresentacao.html` — prévia do app com nome, polo e horário editáveis para disparar avisos de teste. O atalho de reabertura do Kantarely usa as miniaturas `*-kantarely-reaberto.svg` da mesma pasta. A agenda permanece intacta.
 - O demonstrativo aceita cadastro com nome, CPF, endereço, WhatsApp e e-mail. A entrada de moradores e da Secretaria usa o código exibido na tela. Use dados fictícios, pois as contas também ficam armazenadas neste navegador.
 - No painel da Secretaria, **Programar atividade** reserva o período para uma modalidade ou evento especial. O mapa mostra a animação e o horário de término, e **Encerrar agora** libera o restante do período. Eventos especiais geram avisos no topo do demonstrativo.
